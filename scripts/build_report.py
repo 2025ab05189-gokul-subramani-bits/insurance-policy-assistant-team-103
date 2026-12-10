@@ -99,6 +99,11 @@ def transcripts(ids: str) -> str:
     return "\n\n".join(blocks)
 
 
+def nowrap(s: str) -> str:
+    """Keep short identifiers (names, BITS IDs, timestamps) on one line in narrow table columns."""
+    return f'<span style="white-space:nowrap">{s}</span>' if s and not is_placeholder(s) else s
+
+
 def md_table(headers: list[str], rows: list[list[str]]) -> str:
     esc = lambda s: str(s).replace("|", "\\|").replace("\n", " ")
     out = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
@@ -177,8 +182,8 @@ def team_sections(team: dict) -> dict:
     contrib = md_table(
         ["Member", "BITS ID", "Technical contribution", "Owned files / functions", "Tests owned",
          "Experiment / review", "Commit IDs", "Video timestamp"],
-        [[x["name"], x["bits_id"], x["module"], x["files"], x["tests"],
-          f'{x["experiment"]}; {x["review"]}', x["commits"], x["video"]] for x in m])
+        [[nowrap(x["name"]), nowrap(x["bits_id"]), x["module"], x["files"], x["tests"],
+          f'{x["experiment"]}; {x["review"]}', x["commits"], nowrap(x["video"])] for x in m])
     challenges = "\n".join(f"* **{x['name']}:** {x['challenge']}" for x in m)
     ai = md_table(["Tool", "Purpose", "Parts assisted / generated", "What the group changed, tested and verified"],
                   [[a["tool"], a["purpose"], a["parts"], a["changed_verified"]] for a in team["ai_disclosure"]])
@@ -246,6 +251,8 @@ def render_markdown(team: dict) -> str:
 
 CSS = """
 @page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+@page wide { size: A4 landscape; margin: 12mm 12mm 12mm 12mm; }
+.wide { page: wide; }
 body { font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45;
        color: #1d1d1f; max-width: 100%; }
 h1 { font-size: 17pt; border-bottom: 2px solid #1f4e79; padding-bottom: 4px; color: #1f4e79;
@@ -256,7 +263,7 @@ h3 { font-size: 12pt; margin-top: 14px; } h4 { font-size: 11pt; margin-top: 12px
 .cover h2 { font-size: 15pt; color: #444; }
 .cover { page-break-after: always; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 8.8pt; page-break-inside: auto; }
-th, td { border: 1px solid #c8c8c8; padding: 4px 6px; vertical-align: top; text-align: left; }
+th, td { border: 1px solid #c8c8c8; padding: 4px 6px; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
 th { background: #eaf1f8; } tr { page-break-inside: avoid; }
 code { font-family: Menlo, Consolas, monospace; font-size: 8.6pt; background: #f4f4f4; padding: 0 2px; }
 pre { background: #f6f8fa; border: 1px solid #ddd; padding: 8px; font-size: 8pt; line-height: 1.35;
