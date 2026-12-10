@@ -1,0 +1,13 @@
+tag   expected    | raw top1               | clean+hybrid top1             
+UC1   HEALTH-2.6  | HEALTH-2.6  0.678     | HEALTH-2.6  cos=0.676 hyb=0.776
+UC5a  TRAVEL-3.2  | TRAVEL-3.2  0.555     | TRAVEL-3.2  cos=0.555 hyb=0.605
+UC5b  TRAVEL-2.4  | TRAVEL-3.4  0.480     | TRAVEL-2.4  cos=0.476 hyb=0.576
+UC4b  TRAVEL-4.2  | TRAVEL-4.2  0.651     | TRAVEL-4.2  cos=0.546 hyb=0.621
+NT6   HEALTH-2.5  | HEALTH-2.5  0.562     | HEALTH-2.5  cos=0.526 hyb=0.576
+X1    HEALTH-4.1  | HEALTH-4.1  0.646     | HEALTH-4.1  cos=0.549 hyb=0.649
+X2    MOTOR-2.6   | MOTOR-3.5   0.528     | MOTOR-2.1   cos=0.284 hyb=0.318
+X3    TRAVEL-2.4  | TRAVEL-2.4  0.550     | TRAVEL-2.4  cos=0.492 hyb=0.525
+X5    HEALTH-2.6  | HEALTH-2.6  0.627     | HEALTH-2.6  cos=0.627 hyb=0.727
+NT3   None        | TRAVEL-2.1  0.384     | TRAVEL-2.1  cos=0.171 hyb=0.191
+X4    None        | MOTOR-2.1   0.535     | MOTOR-2.1   cos=0.311 hyb=0.361
+X6    None        | HEALTH-4.1  0.503     | HEALTH-4.1  cos=0.343 hyb=0.376

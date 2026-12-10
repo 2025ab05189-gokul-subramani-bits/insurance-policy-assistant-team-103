@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- ~/claude-projects/insurance-policy-assistant/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: ~/claude-projects/insurance-policy-assistant/.claude/worktrees/phase1-implementation
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_functional.py::test_scenario[UC1] PASSED                      [  5%]
+tests/test_functional.py::test_scenario[UC2] PASSED                      [ 10%]
+tests/test_functional.py::test_scenario[UC3] PASSED                      [ 15%]
+tests/test_functional.py::test_scenario[UC4] PASSED                      [ 20%]
+tests/test_functional.py::test_scenario[UC5] PASSED                      [ 25%]
+tests/test_functional.py::test_scenario[NT1] PASSED                      [ 30%]
+tests/test_functional.py::test_scenario[NT2] PASSED                      [ 35%]
+tests/test_functional.py::test_scenario[NT3] PASSED                      [ 40%]
+tests/test_functional.py::test_scenario[NT4] PASSED                      [ 45%]
+tests/test_functional.py::test_scenario[NT5] PASSED                      [ 50%]
+tests/test_functional.py::test_scenario[NT6] PASSED                      [ 55%]
+tests/test_functional.py::test_context_is_retained_across_turns PASSED   [ 60%]
+tests/test_functional.py::test_reset_clears_state PASSED                 [ 65%]
+tests/test_functional.py::test_llm_failure_falls_back_to_extractive PASSED [ 70%]
+tests/test_functional.py::test_empty_index_raises_clear_error PASSED     [ 75%]
+tests/test_units.py::test_chunking_one_chunk_per_clause PASSED           [ 80%]
+tests/test_units.py::test_input_validation_rules PASSED                  [ 85%]
+tests/test_units.py::test_pii_is_masked PASSED                           [ 90%]
+tests/test_units.py::test_advice_detection PASSED                        [ 95%]
+tests/test_units.py::test_citation_validator_rejects_ungrounded_output PASSED [100%]
+
+============================== 20 passed in 6.53s ==============================
