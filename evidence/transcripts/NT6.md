@@ -1,5 +1,5 @@
 # NT6 — PII in input is masked before processing
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: a36c6852_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: 2cf5c720_  
 _Lessons: negative/edge test_
 
 ## Turn 1
@@ -23,5 +23,5 @@ Road ambulance charges are reimbursed up to INR 2,000 per hospitalisation. [HEAL
 | state before → after (active_policy) | `None` → `HEALTH` |
 | last_topic after | `Ambulance Cover` |
 | generator | `extractive`  |
-| latency | 18.9 ms |
+| latency | 14.7 ms |
 | result | **PASS** |

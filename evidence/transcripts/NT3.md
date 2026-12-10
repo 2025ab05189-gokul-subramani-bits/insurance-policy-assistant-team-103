@@ -1,5 +1,5 @@
 # NT3 — In-domain but not in documents -> no hallucination
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: d1e54e17_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: 4622f017_  
 _Lessons: negative/edge test_
 
 ## Turn 1
@@ -19,5 +19,5 @@ I could not find wording about that in the GlobeGuard International Travel Polic
 | state before → after (active_policy) | `None` → `TRAVEL` |
 | last_topic after | `None` |
 | generator | `-`  |
-| latency | 7.5 ms |
+| latency | 5.5 ms |
 | result | **PASS** |

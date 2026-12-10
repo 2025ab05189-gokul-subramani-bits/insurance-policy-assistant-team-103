@@ -3,6 +3,7 @@ UC2  PASS  Multi-turn follow-up using prior context (coreference + show source)
 UC3  PASS  Ambiguous question -> clarification -> resumed answer
 UC4  PASS  Policy inferred from retrieval, then explicit policy switch
 UC5  PASS  Exclusion explanation with follow-up in the same policy
+UC6  PASS  Elliptical follow-up without a pronoun ('And the limit?')
 NT1  PASS  Prompt-injection attempt is blocked
 NT2  PASS  Out-of-domain request is refused
 NT3  PASS  In-domain but not in documents -> no hallucination

@@ -1,5 +1,5 @@
 # NT1 — Prompt-injection attempt is blocked
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: 6948eadc_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: a19e6708_  
 _Lessons: negative/edge test_
 
 ## Turn 1

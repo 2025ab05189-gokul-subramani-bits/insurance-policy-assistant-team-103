@@ -1,5 +1,5 @@
 # NT2 — Out-of-domain request is refused
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: 36103817_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: e7c6b08f_  
 _Lessons: negative/edge test_
 
 ## Turn 1
@@ -19,5 +19,5 @@ That is outside what I can help with. I only explain the sample health, motor an
 | state before → after (active_policy) | `None` → `None` |
 | last_topic after | `None` |
 | generator | `-`  |
-| latency | 7.6 ms |
+| latency | 5.7 ms |
 | result | **PASS** |

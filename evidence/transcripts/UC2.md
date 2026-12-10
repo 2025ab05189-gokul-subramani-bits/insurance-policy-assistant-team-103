@@ -1,5 +1,5 @@
 # UC2 — Multi-turn follow-up using prior context (coreference + show source)
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: dfb47600_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: 26ed3350_  
 _Lessons: L1-L3 (state), L6, L7-L8_
 
 ## Turn 1
@@ -22,7 +22,7 @@ Maternity expenses for normal or caesarean delivery are covered up to INR 50,000
 | state before → after (active_policy) | `None` → `HEALTH` |
 | last_topic after | `Maternity Benefit` |
 | generator | `extractive`  |
-| latency | 13.6 ms |
+| latency | 18.5 ms |
 | result | **PASS** |
 
 ## Turn 2
@@ -45,7 +45,7 @@ Maternity expenses for normal or caesarean delivery are covered up to INR 50,000
 | state before → after (active_policy) | `HEALTH` → `HEALTH` |
 | last_topic after | `Maternity Benefit` |
 | generator | `extractive`  |
-| latency | 13.6 ms |
+| latency | 14.7 ms |
 | result | **PASS** |
 
 ## Turn 3
@@ -68,7 +68,7 @@ Cosmetic or aesthetic treatment, plastic surgery and hair transplant are not cov
 | state before → after (active_policy) | `HEALTH` → `HEALTH` |
 | last_topic after | `Cosmetic Treatment` |
 | generator | `extractive`  |
-| latency | 13.8 ms |
+| latency | 12.9 ms |
 | result | **PASS** |
 
 ## Turn 4
@@ -91,5 +91,5 @@ Full source clause(s):
 | state before → after (active_policy) | `HEALTH` → `HEALTH` |
 | last_topic after | `Cosmetic Treatment` |
 | generator | `-`  |
-| latency | 0.5 ms |
+| latency | 1.7 ms |
 | result | **PASS** |
