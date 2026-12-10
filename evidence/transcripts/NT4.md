@@ -1,5 +1,5 @@
 # NT4 — Personal advice request is declined
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: f289fd32_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: cd609754_  
 _Lessons: negative/edge test_
 
 ## Turn 1

@@ -1,5 +1,5 @@
 # UC1 — Single-turn coverage lookup with citation
-_Run: 2026-12-09 17:21:35 · backend: extractive · session: 17b83ffb_  
+_Run: 2026-12-10 21:55:52 · backend: extractive · session: 32ddfcab_  
 _Lessons: L1-L3, L6, L7-L8_
 
 ## Turn 1
@@ -22,5 +22,5 @@ Maternity expenses for normal or caesarean delivery are covered up to INR 50,000
 | state before → after (active_policy) | `None` → `HEALTH` |
 | last_topic after | `Maternity Benefit` |
 | generator | `extractive`  |
-| latency | 5329.5 ms |
+| latency | 8653.4 ms |
 | result | **PASS** |

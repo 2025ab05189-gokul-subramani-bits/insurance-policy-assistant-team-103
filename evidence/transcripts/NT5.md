@@ -1,5 +1,5 @@
 # NT5 — Empty input and 'show source' with no prior context
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: 2cd0bb9d_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: 3a497522_  
 _Lessons: negative/edge test_
 
 ## Turn 1

@@ -1,5 +1,5 @@
 # UC3 — Ambiguous question -> clarification -> resumed answer
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: f98ad68c_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: cc611b6a_  
 _Lessons: L1-L3 (goal-directed decision), L6_
 
 ## Turn 1
@@ -19,7 +19,7 @@ This topic appears in more than one policy (MOTOR, TRAVEL). Which policy do you 
 | state before → after (active_policy) | `None` → `None` |
 | last_topic after | `None` |
 | generator | `-`  |
-| latency | 7.8 ms |
+| latency | 9.8 ms |
 | result | **PASS** |
 
 ## Turn 2

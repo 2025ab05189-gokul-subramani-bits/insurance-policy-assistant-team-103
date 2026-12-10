@@ -1,5 +1,5 @@
 # UC4 — Policy inferred from retrieval, then explicit policy switch
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: 39e48097_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: 682ceb62_  
 _Lessons: L1-L3, L6, L7-L8_
 
 ## Turn 1
@@ -22,7 +22,7 @@ The insurer must be informed of any accident or loss immediately and in any case
 | state before → after (active_policy) | `None` → `MOTOR` |
 | last_topic after | `Intimation` |
 | generator | `extractive`  |
-| latency | 13.3 ms |
+| latency | 14.8 ms |
 | result | **PASS** |
 
 ## Turn 2
@@ -45,5 +45,5 @@ Claims must be submitted within 30 days of return to India with the claim form, 
 | state before → after (active_policy) | `MOTOR` → `TRAVEL` |
 | last_topic after | `Claim Submission` |
 | generator | `extractive`  |
-| latency | 12.8 ms |
+| latency | 13.5 ms |
 | result | **PASS** |

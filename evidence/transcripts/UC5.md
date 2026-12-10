@@ -1,5 +1,5 @@
 # UC5 — Exclusion explanation with follow-up in the same policy
-_Run: 2026-12-09 17:21:40 · backend: extractive · session: 19cce0b2_  
+_Run: 2026-12-10 21:56:01 · backend: extractive · session: eb578c45_  
 _Lessons: L1-L3, L6, L7-L8_
 
 ## Turn 1
@@ -23,7 +23,7 @@ Also relevant — §2.1 Emergency Medical Expenses: Emergency medical and hospit
 | state before → after (active_policy) | `None` → `TRAVEL` |
 | last_topic after | `Adventure Sports` |
 | generator | `extractive`  |
-| latency | 14.8 ms |
+| latency | 14.7 ms |
 | result | **PASS** |
 
 ## Turn 2
@@ -47,5 +47,5 @@ Also relevant — §3.4 Unattended Baggage: Loss of baggage left unattended in a
 | state before → after (active_policy) | `TRAVEL` → `TRAVEL` |
 | last_topic after | `Baggage Loss and Delay` |
 | generator | `extractive`  |
-| latency | 15.8 ms |
+| latency | 12.6 ms |
 | result | **PASS** |
