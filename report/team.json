@@ -1,0 +1,73 @@
+{
+  "_comment": "EDIT THIS FILE with real details, then run: python scripts/build_report.py && python scripts/package_submission.py",
+  "group_id": "103",
+  "course": "Conversational AI (S1-26_AIMLCZG521)",
+  "github_url": "https://github.com/2025ab05189-gokul-subramani-bits/insurance-policy-assistant-team-103",
+  "stream_url": "<Microsoft Stream URL>",
+  "members": [
+    {
+      "name": "Raju Challoju",
+      "bits_id": "2025AA05724",
+      "coordinator": false,
+      "module": "Data, ingestion and indexing (L6)",
+      "files": "data/policies/*, src/insurebot/ingest.py (chunk_policy, build_index, embed)",
+      "tests": "test_chunking_one_chunk_per_clause, test_empty_index_raises_clear_error",
+      "experiment": "Chunking comparison: clause-level vs fixed-size chunks",
+      "review": "Reviewed retriever.py",
+      "commits": "<sha1, sha2>",
+      "video": "<mm:ss-mm:ss>",
+      "challenge": "<one technical challenge you resolved, in your own words>",
+      "ai_use": "<how YOU used AI tools for your module and what you changed/tested yourself>"
+    },
+    {
+      "name": "Saravanakumar R",
+      "bits_id": "2025AB05148",
+      "coordinator": false,
+      "module": "Semantic retrieval, hybrid re-rank, policy inference (L6)",
+      "files": "src/insurebot/retriever.py (search, clean_query, infer_policy), scripts/calibrate_retrieval.py",
+      "tests": "UC1, UC4, NT2, NT3",
+      "experiment": "Threshold / hybrid calibration (evidence/retrieval_calibration.txt)",
+      "review": "Reviewed generator.py",
+      "commits": "<sha1, sha2>",
+      "video": "<mm:ss-mm:ss>",
+      "challenge": "<e.g. NT3 false answer fixed by query cleaning + threshold 0.45>",
+      "ai_use": "<how YOU used AI tools for your module and what you changed/tested yourself>"
+    },
+    {
+      "name": "Gokul S",
+      "bits_id": "2025AB05189",
+      "coordinator": true,
+      "module": "Grounded generation and citations (L7-L8)",
+      "files": "src/insurebot/generator.py (ExtractiveGenerator, LLMGenerator, validate_citations, SYSTEM_PROMPT)",
+      "tests": "test_citation_validator_rejects_ungrounded_output, test_llm_failure_falls_back_to_extractive, UC5",
+      "experiment": "Extractive vs LLM answers on UC1-UC5",
+      "review": "Reviewed dialogue.py",
+      "commits": "<sha1, sha2>",
+      "video": "<mm:ss-mm:ss>",
+      "challenge": "<one technical challenge you resolved>",
+      "ai_use": "<how YOU used AI tools for your module and what you changed/tested yourself>"
+    },
+    {
+      "name": "Lakshman Kumar Gupta",
+      "bits_id": "2025AA05915",
+      "coordinator": false,
+      "module": "Dialogue manager, state, guardrails, UI, evidence (L1-L3)",
+      "files": "src/insurebot/dialogue.py, guardrails.py, cli.py, web.py, scripts/run_scenarios.py",
+      "tests": "UC2, UC3, NT1, NT4-NT6, test_context_is_retained_across_turns, test_reset_clears_state",
+      "experiment": "Transcript and test-result evidence pack",
+      "review": "Reviewed ingest.py",
+      "commits": "<sha1, sha2>",
+      "video": "<mm:ss-mm:ss>",
+      "challenge": "<one technical challenge you resolved>",
+      "ai_use": "<how YOU used AI tools for your module and what you changed/tested yourself>"
+    }
+  ],
+  "ai_disclosure": [
+    {
+      "tool": "Claude (Anthropic) via Claude Code",
+      "purpose": "Learning reference: generated an initial reference implementation, tests and report skeleton",
+      "parts": "All modules initially; report structure",
+      "changed_verified": "<what EACH member rewrote/customised, which tests you re-ran, what results you checked yourselves>"
+    }
+  ]
+}
