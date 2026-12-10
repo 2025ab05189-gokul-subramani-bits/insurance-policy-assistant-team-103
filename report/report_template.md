@@ -133,9 +133,16 @@ otherwise question), so control flow is predictable and testable:
 {{CODE:src/insurebot/dialogue.py::InsuranceAssistant._route}}
 
 **Follow-up rewriting (READ `last_topic`).** A short follow-up containing a pronoun is rewritten with the title of the
-last answered clause, e.g. "Is there a waiting period for that?" → "Is there a waiting period for Maternity Benefit?":
+last answered clause, e.g. "Is there a waiting period for that?" → "Is there a waiting period for Maternity Benefit?".
+Elliptical follow-ups without a pronoun ("And the limit?", "What about the waiting period?") are also resolved, unless
+the user names a new subject (added by M4, UC6):
 
 {{CODE:src/insurebot/dialogue.py::InsuranceAssistant._rewrite_follow_up}}
+
+**Session persistence (M4).** The state is saved per session as JSON, so a conversation can be resumed later with
+`python -m insurebot.cli --session <id>`:
+
+{{CODE:src/insurebot/dialogue.py::DialogueState.load}}
 
 **Input validation.** Empty, over-long and symbol-only input and prompt-injection attempts are rejected; e-mail,
 phone, Aadhaar-like and policy numbers are masked before any processing:
@@ -167,6 +174,18 @@ re-rank; this was used to choose `MIN_SIMILARITY = 0.45`:
 With the hybrid score, answerable questions score ≥ 0.52 and unanswerable ones ≤ 0.38, so a threshold of 0.45
 separates them. Row X2 ("tyre puncture") is a remaining semantic miss, listed under limitations.
 
+**Chunking experiment** (`scripts/compare_chunking.py`, M1 Raju Challoju). Clause-level chunks were compared with
+fixed-size chunks (300 characters, 50 overlap) on 14 questions with known gold clauses, using dense similarity only:
+
+```text
+{{FILE:evidence/chunking_comparison.txt}}
+```
+
+Both strategies reach the same hit@1 (13/14), but a fixed-size chunk spans about 3 clauses on average, so an answer
+could not cite one exact clause. Clause-level chunking keeps the same retrieval quality and gives one precise citation
+per answer, which the grounded generator (L7–L8) depends on. The shared miss (baggage delay → TRAVEL-3.4) is a
+dense-only ranking error; in the full system the hybrid keyword re-rank fixes it (§6.5, UC5 turn 2).
+
 ## 4.3 Capability 2 — L7–L8 grounded answer generation
 
 **Extractive generator (default).** It selects the sentences of the retrieved clauses closest to the question and
@@ -188,6 +207,25 @@ guessing (NT3):
 
 {{CODE:src/insurebot/dialogue.py::InsuranceAssistant._no_evidence}}
 
+**Experiment: extractive vs local LLM** (M3 Gokul S, `evidence/extractive_vs_llm.md`). The same 12 scenarios were run
+with the extractive generator and with a local LLM through Ollama (`qwen2.5` 1.5B and 3B, temperature 0). Retrieval,
+dialogue and guardrails were unchanged; every LLM answer passed through `validate_citations`.
+
+| Metric | Extractive | LLM 1.5B | LLM 3B |
+|---|---|---|---|
+| Scenarios passed (final output) | 12 / 12 | 12 / 12 | 12 / 12 |
+| Answering turns where the LLM text was accepted | – | 2 / 12 | 9 / 12 |
+| Rejected: no citation | – | 8 | 1 |
+| Rejected: invented citation (clause not retrieved) | – | 2 | 0 |
+| Rejected: model wrongly said "not in context" | – | 0 | 2 |
+| Average latency per answering turn (excl. warm-up) | 16 ms | 623 ms | 821 ms |
+
+The small model often ignored the citation format and twice cited a clause that was never retrieved; the validator
+caught every case and fell back to the extractive answer, so no ungrounded answer reached the user. The 3B model was
+more fluent but dropped a policy condition (UC2.1 omitted "a maximum of two deliveries"). **Decision:** extractive stays
+the default for Phase I (exact wording, always cited, ~16 ms); the LLM back-end stays optional and always validated.
+Full per-turn results and LLM transcripts: `evidence/extractive_vs_llm.md`, `evidence/transcripts_llm/`.
+
 # 5. Executed scenarios (real, unedited outputs)
 
 All transcripts below were produced by `python scripts/run_scenarios.py` against the running application (real
@@ -206,12 +244,13 @@ with their hybrid scores, the state before and after, and the latency. Raw JSONL
 
 ## 6.1 Test plan
 
-* **Functional tests (5):** UC1–UC5, covering both capabilities (L6 retrieval, L7–L8 grounded citations) and context
-  continuity (UC2, UC3).
+* **Functional tests (6):** UC1–UC6, covering both capabilities (L6 retrieval, L7–L8 grounded citations) and context
+  continuity (UC2, UC3, UC6 elliptical follow-up).
 * **Negative / edge tests (6):** NT1 prompt injection, NT2 out-of-domain, NT3 in-domain but not in the documents
   (hallucination check), NT4 advice request, NT5 empty input + "show source" without context, NT6 PII masking.
 * **Failure-path tests:** LLM endpoint unreachable → extractive fallback; empty or missing index → clear setup error.
-* **Unit tests:** chunking, input rules, PII masking, advice detection, citation validator.
+* **Unit tests:** chunking, input rules, PII masking, advice detection, citation validator, follow-up rewriting
+  (pronoun and elliptical), session save/resume.
 
 ## 6.2 Scenario results (per turn)
 
@@ -242,14 +281,18 @@ The first execution of the scenarios gave **9/11 PASS**. Two real failures were 
   roadside add-on); see calibration row X2.
 * **Keyword-based policy detection:** "car" → MOTOR works, but an implicit reference such as "hospital" alone does not
   select a policy; inference by retrieval then decides.
-* **Follow-up rewriting** handles only pronoun references (it/that/this…) in short questions; ellipsis such as
-  "and the limit?" is not rewritten.
+* **Follow-up rewriting** is rule-based: it handles pronouns (it/that/this…) and elliptical starts ("and…",
+  "what about…") in short questions, but not longer or indirect references to an earlier topic.
 * **Partial answers:** UC2 turn 2 answers the waiting-period question from §2.6 only and does not also mention the
   general 30-day initial waiting period (§3.1).
 * **Extractive style** quotes sentences rather than simplifying the language; the optional LLM mode paraphrases but
   depends on an external or local model.
-* Thresholds were tuned on a small question set (12 questions); there is no cross-session memory; English only; three
-  small synthetic policies.
+* **Local LLM mode** is optional and slower (~0.6–0.8 s per answer); small models often fail the citation check and fall
+  back to the extractive answer (§4.3 experiment).
+* Thresholds were tuned on a small question set (12 questions); session memory keeps only the state and the last 4
+  turns; English only; three small synthetic policies.
+
+<div class="wide">
 
 # 7. Individual contribution matrix
 
@@ -258,6 +301,8 @@ The first execution of the scenarios gave **9/11 PASS**. Two real failures were 
 **Technical challenge resolved by each member**
 
 {{CHALLENGES}}
+
+</div>
 
 # 8. Reproduction instructions, links and references
 
