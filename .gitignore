@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+chroma_db/
+.pytest_cache/
+.claude/
+.DS_Store
+*.egg-info/
+report/build/
+report/vendor/
+dist/
+report/*.pdf
