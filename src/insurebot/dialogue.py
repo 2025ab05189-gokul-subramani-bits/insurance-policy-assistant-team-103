@@ -32,6 +32,16 @@ POLICY_KEYWORDS = {
 FOLLOW_UP_START = re.compile(r"^(and|what about|how about|what if|also|is there|does (it|that|this)|"
                              r"is (it|that|this)|are (they|those)|how long|how much)\b", re.I)
 PRONOUN = re.compile(r"\b(it|that|this|those|them|they)\b", re.I)
+# Elliptical follow-ups without a pronoun, e.g. "And the limit?" / "What about the waiting period?"
+ELLIPTICAL_START = re.compile(r"^(and|also|what about|how about)\b", re.I)
+# Words that only ask about an aspect of the current topic (they do not name a new subject)
+ASPECT_WORDS = {
+    "and", "also", "what", "about", "how", "the", "a", "an", "is", "are", "there", "any", "for", "of",
+    "on", "in", "to", "do", "does", "i", "need", "my", "much", "long", "many", "days", "months", "time",
+    "limit", "limits", "maximum", "max", "amount", "cap", "sub", "sublimit", "waiting", "period", "wait",
+    "cover", "covered", "coverage", "claim", "claims", "documents", "document", "required", "deductible",
+    "exclusion", "exclusions", "excluded", "conditions", "condition", "co", "payment", "copay",
+}
 
 INTENT_RULES = [
     ("exit", re.compile(r"^(exit|quit|bye|goodbye)\W*$", re.I)),
@@ -208,7 +218,17 @@ class InsuranceAssistant:
         is_follow = FOLLOW_UP_START.search(text) or len(text.split()) <= 5
         if is_follow and PRONOUN.search(text):
             return PRONOUN.sub(topic, text, count=1)
+        # M4 change: "And the limit?" has no pronoun and no new subject -> attach the last topic.
+        # "What about cosmetic surgery?" names a new subject, so it is left unchanged.
+        if ELLIPTICAL_START.match(text) and not self._names_new_subject(text):
+            return f"{text.rstrip(' ?.')} for {topic}?"
         return text
+
+    @staticmethod
+    def _names_new_subject(text: str) -> bool:
+        """True if the text contains a content word beyond 'aspect' words (limit, waiting period ...)."""
+        words = re.findall(r"[a-z]+", text.lower())
+        return any(w not in ASPECT_WORDS for w in words)
 
     def _show_source(self) -> BotReply:
         if not self.state.last_citations:

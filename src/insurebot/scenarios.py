@@ -55,6 +55,16 @@ USE_CASES = [
              "intent": "answer", "cite": "TRAVEL-2.4"},
         ],
     },
+    {
+        "id": "UC6", "title": "Elliptical follow-up without a pronoun ('And the limit?')",
+        "lessons": "L1-L3 (context carry-over), L6, L7-L8",
+        "turns": [
+            {"user": "Is ambulance covered under the health policy?",
+             "intent": "answer", "cite": "HEALTH-2.5"},
+            {"user": "And the limit?",
+             "intent": "answer", "cite": "HEALTH-2.5"},
+        ],
+    },
 ]
 
 NEGATIVE_TESTS = [
