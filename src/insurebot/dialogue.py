@@ -18,6 +18,7 @@ import time
 import uuid
 from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
+from pathlib import Path
 
 from . import guardrails as G
 from .config import SETTINGS
@@ -74,6 +75,22 @@ class DialogueState:
     pending_question: str | None = None   # question waiting for a clarification answer
     history: list[dict] = field(default_factory=list)  # sliding window of turns
 
+    # --- session persistence (M4 improvement): state survives a restart -------------
+    def save(self, directory: Path) -> Path:
+        """Write the whole state to <directory>/<session_id>.json after every turn."""
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / f"{self.session_id}.json"
+        path.write_text(json.dumps(asdict(self), indent=2, ensure_ascii=False), encoding="utf-8")
+        return path
+
+    @classmethod
+    def load(cls, directory: Path, session_id: str) -> "DialogueState":
+        """Rebuild a saved state so follow-ups keep working in a new run."""
+        path = directory / f"{session_id}.json"
+        if not path.exists():
+            raise FileNotFoundError(f"No saved session '{session_id}' in {directory}")
+        return cls(**json.loads(path.read_text(encoding="utf-8")))
+
 
 @dataclass
 class BotReply:
@@ -84,10 +101,15 @@ class BotReply:
 
 
 class InsuranceAssistant:
-    def __init__(self, retriever: Retriever | None = None, generator=None, log: bool = True):
+    def __init__(self, retriever: Retriever | None = None, generator=None, log: bool = True,
+                 session_dir: Path | None = None, session_id: str | None = None):
         self.retriever = retriever or Retriever()
         self.generator = generator or get_generator()
-        self.state = DialogueState()
+        self.session_dir = session_dir          # None = do not persist (tests, web UI)
+        if session_dir is not None and session_id:
+            self.state = DialogueState.load(session_dir, session_id)   # resume
+        else:
+            self.state = DialogueState()
         self.log = log
         if log:
             SETTINGS.log_dir.mkdir(parents=True, exist_ok=True)
@@ -109,6 +131,8 @@ class InsuranceAssistant:
         reply.trace = trace
         self._remember(user_text, reply)
         self._write_log(trace)
+        if self.session_dir is not None:
+            self.state.save(self.session_dir)
         return reply
 
     # ------------------------------------------------------------- pipeline
