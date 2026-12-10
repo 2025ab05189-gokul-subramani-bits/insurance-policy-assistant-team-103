@@ -1,0 +1,35 @@
+Chunking comparison on 14 questions (fixed size = 300 chars, overlap = 50)
+
+Clause-level chunking: 62 chunks, hit@1 = 13/14 (93 %), avg clauses per retrieved chunk = 1.00
+  HIT   HEALTH-2.6   got ['HEALTH-2.6']  | Does the health policy cover maternity expenses?
+  HIT   HEALTH-3.3   got ['HEALTH-3.3']  | Is there a waiting period for pre-existing diseases?
+  HIT   HEALTH-4.1   got ['HEALTH-4.1']  | Is hair transplant covered?
+  HIT   HEALTH-2.5   got ['HEALTH-2.5']  | What is the ambulance limit?
+  HIT   HEALTH-2.2   got ['HEALTH-2.2']  | What is the room rent limit in ICU?
+  HIT   MOTOR-4.1    got ['MOTOR-4.1']  | How soon must I inform the insurer if my car is stolen?
+  HIT   MOTOR-4.3    got ['MOTOR-4.3']  | How much is the compulsory deductible?
+  HIT   MOTOR-5.2    got ['MOTOR-5.2']  | Will I lose my no claim bonus after a claim?
+  HIT   MOTOR-3.5    got ['MOTOR-3.5']  | Is engine damage from a flooded road covered?
+  HIT   TRAVEL-3.2   got ['TRAVEL-3.2']  | Am I covered for scuba diving injuries?
+  MISS  TRAVEL-2.4   got ['TRAVEL-3.4']  | What if my checked-in baggage is delayed?
+  HIT   TRAVEL-4.2   got ['TRAVEL-4.2']  | Within how many days must I submit a claim?
+  HIT   TRAVEL-2.6   got ['TRAVEL-2.6']  | How much is paid for a flight delay?
+  HIT   TRAVEL-5.1   got ['TRAVEL-5.1']  | Can I extend my trip?
+
+Fixed-size chunking (300 chars): 41 chunks, hit@1 = 13/14 (93 %), avg clauses per retrieved chunk = 2.93
+  HIT   HEALTH-2.6   got ['HEALTH-2.5', 'HEALTH-2.6', 'HEALTH-3.1']  | Does the health policy cover maternity expenses?
+  HIT   HEALTH-3.3   got ['HEALTH-3.2', 'HEALTH-3.3', 'HEALTH-4.1']  | Is there a waiting period for pre-existing diseases?
+  HIT   HEALTH-4.1   got ['HEALTH-3.2', 'HEALTH-3.3', 'HEALTH-4.1']  | Is hair transplant covered?
+  HIT   HEALTH-2.5   got ['HEALTH-2.3', 'HEALTH-2.4', 'HEALTH-2.5', 'HEALTH-2.6']  | What is the ambulance limit?
+  HIT   HEALTH-2.2   got ['HEALTH-2.1', 'HEALTH-2.2']  | What is the room rent limit in ICU?
+  HIT   MOTOR-4.1    got ['MOTOR-4.1', 'MOTOR-4.2']  | How soon must I inform the insurer if my car is stolen?
+  HIT   MOTOR-4.3    got ['MOTOR-4.2', 'MOTOR-4.3', 'MOTOR-4.4']  | How much is the compulsory deductible?
+  HIT   MOTOR-5.2    got ['MOTOR-5.1', 'MOTOR-5.2', 'MOTOR-5.3']  | Will I lose my no claim bonus after a claim?
+  HIT   MOTOR-3.5    got ['MOTOR-3.4', 'MOTOR-3.5', 'MOTOR-4.1']  | Is engine damage from a flooded road covered?
+  HIT   TRAVEL-3.2   got ['TRAVEL-2.6', 'TRAVEL-3.1', 'TRAVEL-3.2']  | Am I covered for scuba diving injuries?
+  MISS  TRAVEL-2.4   got ['TRAVEL-3.4', 'TRAVEL-3.5', 'TRAVEL-4.1']  | What if my checked-in baggage is delayed?
+  HIT   TRAVEL-4.2   got ['TRAVEL-4.1', 'TRAVEL-4.2']  | Within how many days must I submit a claim?
+  HIT   TRAVEL-2.6   got ['TRAVEL-2.4', 'TRAVEL-2.5', 'TRAVEL-2.6', 'TRAVEL-3.1']  | How much is paid for a flight delay?
+  HIT   TRAVEL-5.1   got ['TRAVEL-4.3', 'TRAVEL-5.1', 'TRAVEL-5.2']  | Can I extend my trip?
+
+Conclusion: clause-level 13/14 vs fixed-size 13/14. A fixed chunk usually spans several clauses, so it cannot be cited as one exact clause; clause-level chunks give one precise citation per answer.
