@@ -15,9 +15,9 @@
       "experiment": "Chunking comparison: clause-level vs fixed-size, hit@1 13/14 both, 1.00 vs 2.93 clauses per chunk (evidence/chunking_comparison.txt, PR #5)",
       "review": "Review of retriever.py (PR #4)",
       "commits": "b627a47, 22fa8f1 (PR #2), dbc681c (PR #5)",
-      "video": "<mm:ss-mm:ss>",
-      "challenge": "<one technical challenge you resolved, in your own words>",
-      "ai_use": "<how YOU used AI tools for your module and what you changed/tested yourself>"
+      "video": "02:30-06:00",
+      "challenge": "Splitting the policies so every answer can cite one exact clause: fixed-size chunks cut clauses and mixed 2-4 clauses per chunk. I chunk on the '### x.y' clause headings with chunk ID = policy + clause number (test_chunking_one_chunk_per_clause); the experiment showed the same hit@1 (13/14) but 1.00 vs 2.93 clauses per chunk.",
+      "ai_use": "Started from the AI-generated (Claude) reference for ingest.py and compare_chunking.py; I set up the project on my own Windows laptop, ran ingestion (62 clauses) and the chunking experiment myself, checked the 13/14 results, removed a stray test file and committed the experiment through PR #5."
     },
     {
       "name": "Saravanakumar R",
@@ -29,9 +29,9 @@
       "experiment": "Threshold / hybrid-score calibration that set MIN_SIMILARITY = 0.45 (evidence/retrieval_calibration.txt, PR #4)",
       "review": "Review of generator.py (PR #1)",
       "commits": "0957a4b (PR #4)",
-      "video": "<mm:ss-mm:ss>",
-      "challenge": "<e.g. NT3 false answer fixed by query cleaning + threshold 0.45>",
-      "ai_use": "<how YOU used AI tools for your module and what you changed/tested yourself>"
+      "video": "06:00-10:15",
+      "challenge": "NT3 false answer: 'travel policy cover' appears in almost every clause, so the pet-vet question scored 0.384, above the old 0.35 threshold, and the bot quoted the medical clause. clean_query now removes policy names (score 0.19) and the threshold was re-calibrated to 0.45 with scripts/calibrate_retrieval.py.",
+      "ai_use": "Started from the AI-generated (Claude) reference for retriever.py and the calibration script; I ran the calibration and the --debug scores myself, checked that 0.45 separates answerable (at least 0.52) from unanswerable (at most 0.38) questions and committed the module through PR #4."
     },
     {
       "name": "Gokul S",
@@ -43,9 +43,9 @@
       "experiment": "Extractive vs local LLM (qwen2.5 1.5B / 3B) on all 12 scenarios: LLM text accepted 2/12 vs 9/12 (evidence/extractive_vs_llm.md, PR #6)",
       "review": "Reviewed and approved PRs #2, #3, #4, #5",
       "commits": "6d21255 (PR #1), b7f028f (PR #6), 8769ea8 (PR #7), 7b9bc65 (PR #8); setup: 992448c, d4f2d60, 13158f1, 46774e6, d89411b",
-      "video": "<mm:ss-mm:ss>",
-      "challenge": "<one technical challenge you resolved>",
-      "ai_use": "<how YOU used AI tools for your module and what you changed/tested yourself>"
+      "video": "00:00-02:30, 10:15-12:00, 16:50-18:08",
+      "challenge": "Keeping answers grounded when an LLM is used: the 1.5B model answered without citations and twice invented a clause number. validate_citations checks every citation against the retrieved clauses and falls back to the extractive answer (test_citation_validator_rejects_ungrounded_output, test_llm_failure_falls_back_to_extractive).",
+      "ai_use": "Used Claude Code to generate the reference implementation, tests, report builder and packaging scripts. I installed Ollama and ran the extractive vs LLM comparison (1.5B / 3B) myself, re-ran all scenarios and tests on the final main, checked every transcript and screenshot, and reviewed and merged the team's PRs."
     },
     {
       "name": "Lakshman Kumar Gupta",
@@ -57,9 +57,9 @@
       "experiment": "Elliptical follow-up resolution ('And the limit?') and session persistence, verified by UC6 and 7 new tests (PR #3)",
       "review": "Review of ingest.py (PR #2)",
       "commits": "1e0f793, afe40bd, 5c1db87 (PR #3)",
-      "video": "<mm:ss-mm:ss>",
-      "challenge": "<one technical challenge you resolved>",
-      "ai_use": "<how YOU used AI tools for your module and what you changed/tested yourself>"
+      "video": "12:00-16:50",
+      "challenge": "'And the limit?' has no pronoun, so the follow-up could not be resolved, but simply attaching the last topic would have broken 'What about cosmetic surgery?' (UC2). The topic is attached only when the follow-up contains aspect words and no new subject; UC6 and 5 tests in tests/test_followup.py cover it.",
+      "ai_use": "Used AI assistance (Claude) for the elliptical follow-up rule and session persistence on top of the baseline dialogue module; I ran UC6 and the 7 new tests, demonstrated the web UI and guardrails, and committed the changes through PR #3."
     }
   ],
   "ai_disclosure": [
@@ -67,7 +67,7 @@
       "tool": "Claude (Anthropic) via Claude Code",
       "purpose": "Learning reference: generated an initial reference implementation, tests and report skeleton",
       "parts": "All modules initially; report structure",
-      "changed_verified": "<what EACH member rewrote/customised, which tests you re-ran, what results you checked yourselves>"
+      "changed_verified": "Each member ran their module on their own machine and committed it through their own pull request. Raju ran the chunking experiment (Windows); Gokul ran the local-LLM comparison with Ollama and regenerated all evidence on the final main (12/12 scenarios, 28/28 tests). Transcripts, logs and screenshots are real, unedited outputs. The demo video showed that a bare one-word follow-up ('limit') is not resolved; this is listed under limitations."
     }
   ]
 }

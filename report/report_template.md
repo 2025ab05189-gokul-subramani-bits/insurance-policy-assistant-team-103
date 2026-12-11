@@ -282,7 +282,9 @@ The first execution of the scenarios gave **9/11 PASS**. Two real failures were 
 * **Keyword-based policy detection:** "car" → MOTOR works, but an implicit reference such as "hospital" alone does not
   select a policy; inference by retrieval then decides.
 * **Follow-up rewriting** is rule-based: it handles pronouns (it/that/this…) and elliptical starts ("and…",
-  "what about…") in short questions, but not longer or indirect references to an earlier topic.
+  "what about…") in short questions, but not longer or indirect references to an earlier topic. A bare one-word
+  follow-up such as "limit" (without "and" / "what about") is not attached to the last topic; this was seen in the demo
+  video, where the bot answered that it could not find the wording.
 * **Partial answers:** UC2 turn 2 answers the waiting-period question from §2.6 only and does not also mention the
   general 30-day initial waiting period (§3.1).
 * **Extractive style** quotes sentences rather than simplifying the language; the optional LLM mode paraphrases but
